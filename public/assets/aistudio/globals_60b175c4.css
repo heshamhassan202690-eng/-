@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin:0; background:#080d18; color:#e5edf8; font-family:Inter,Cairo,sans-serif; }
+button,input,select,textarea { font:inherit; }
+.panel { background:linear-gradient(145deg,rgba(18,29,47,.96),rgba(13,21,35,.96)); border:1px solid #223047; border-radius:18px; }
+.muted { color:#8ea0b9; }
+.gradient-text { background:linear-gradient(90deg,#7dd3fc,#a5b4fc); -webkit-background-clip:text; color:transparent; }
+.btn { border-radius:11px; padding:10px 15px; background:#0ea5e9; color:#04111e; font-weight:700; transition:.2s; }
+.btn:hover { background:#7dd3fc; transform:translateY(-1px); }
+.btn-secondary { border:1px solid #2a3b55; background:#142136; color:#dce9f8; border-radius:11px; padding:10px 14px; }
+.field { width:100%; background:#0b1423; border:1px solid #2a3b55; border-radius:10px; padding:11px 13px; color:#e5edf8; outline:none; }
+.field:focus { border-color:#38bdf8; box-shadow:0 0 0 3px #38bdf81c; }

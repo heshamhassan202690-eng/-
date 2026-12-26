@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated learner profile and aggregated study metrics stored privately per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching path userId." },
+        "displayName": { "type": "string", "description": "Learner display name (1..80 chars)." },
+        "email": { "type": "string", "description": "Optional owner-only email address (<=120 chars)." },
+        "studyStreakDays": { "type": "integer", "description": "Consecutive study days count (>=0)." },
+        "totalFocusMinutes": { "type": "integer", "description": "Total logged focus minutes (>=0)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on create/update." }
+      },
+      "required": ["userId", "displayName", "studyStreakDays", "totalFocusMinutes", "createdAt", "updatedAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Multiple choice medical question in a learner's question bank.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "stem": { "type": "string", "description": "Question prompt text (1..1500 chars)." },
+        "options": { "type": "array", "description": "List of 2 to 6 answer choice strings." },
+        "answerIndex": { "type": "integer", "description": "Zero-based index of the correct option." },
+        "explanation": { "type": "string", "description": "Optional learning point explanation (0..2000 chars)." },
+        "subject": { "type": "string", "description": "Medical subject category (1..80 chars)." },
+        "topic": { "type": "string", "description": "Optional topic or lecture name (0..120 chars)." },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"], "description": "Question difficulty level." },
+        "premium": { "type": "boolean", "description": "Flag indicating premium-tier question." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on create/update." }
+      },
+      "required": ["userId", "stem", "options", "answerIndex", "explanation", "subject", "topic", "difficulty", "premium", "createdAt", "updatedAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Scheduled study planner session for a learner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Study session objective title (1..200 chars)." },
+        "date": { "type": "string", "description": "ISO date YYYY-MM-DD." },
+        "time": { "type": "string", "description": "24-hour time HH:mm." },
+        "completed": { "type": "boolean", "description": "Whether the session is completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on create/update." }
+      },
+      "required": ["userId", "title", "date", "time", "completed", "createdAt", "updatedAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Active recall flashcard with front question and back answer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "front": { "type": "string", "description": "Question or prompt text (1..1000 chars)." },
+        "back": { "type": "string", "description": "Answer or explanation text (1..2000 chars)." },
+        "subject": { "type": "string", "description": "Medical subject label (1..80 chars)." },
+        "mastered": { "type": "boolean", "description": "Whether the learner marked the card mastered." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on create/update." }
+      },
+      "required": ["userId", "front", "back", "subject", "mastered", "createdAt", "updatedAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Immutable completed mock exam attempt record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "score": { "type": "integer", "description": "Number of correct answers (>=0)." },
+        "totalQuestions": { "type": "integer", "description": "Total questions in exam (1..500)." },
+        "durationSeconds": { "type": "integer", "description": "Elapsed seconds (0..14400)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation." }
+      },
+      "required": ["userId", "score", "totalQuestions", "durationSeconds", "createdAt"]
+    },
+    "FocusLog": {
+      "title": "FocusLog",
+      "description": "Immutable completed Pomodoro focus or break session log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "mode": { "type": "string", "enum": ["Focus", "Short break", "Long break"], "description": "Timer session mode." },
+        "durationMinutes": { "type": "integer", "description": "Completed duration in minutes (1..180)." },
+        "objective": { "type": "string", "description": "Optional learning objective (0..160 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation." }
+      },
+      "required": ["userId", "mode", "durationMinutes", "objective", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile document scoped strictly to owning user."
+    },
+    "/users/{userId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Learner's medical MCQ question bank."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Learner's scheduled study planner sessions."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "Learner's active recall flashcards."
+    },
+    "/users/{userId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Immutable completed mock exam attempt logs."
+    },
+    "/users/{userId}/focusLogs/{logId}": {
+      "schema": { "$ref": "#/entities/FocusLog" },
+      "description": "Immutable completed focus timer logs."
+    }
+  }
+}

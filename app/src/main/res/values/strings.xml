@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">MEDICORE</string>
+    <string name="tagline">LEARN SMARTER</string>
+    <string name="brand_prefix">MEDI</string>
+    <string name="brand_suffix">CORE</string>
+    <string name="eyebrow_platform">SMART MEDICAL LEARNING</string>
+    <string name="auth_headline">Learn with purpose.\nProgress with evidence.</string>
+    <string name="auth_subtitle">One workspace for your question bank, timed mock exams, focus sessions, flashcards, and learning analytics.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="auth_disclaimer">Your study data is synced privately to your Google account. This app is an educational tool, not a diagnostic tool.</string>
+    <string name="nav_overview">Overview</string>
+    <string name="nav_questions">Questions</string>
+    <string name="nav_exams">Exams</string>
+    <string name="nav_planner">Planner</string>
+    <string name="nav_timer">Timer</string>
+    <string name="nav_flashcards">Flashcards</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_membership">Membership</string>
+    <string name="more_tools">Tools</string>
+    <string name="loading_workspace">Loading your workspace…</string>
+    <string name="load_starter_deck">Load starter medical pack</string>
+    <string name="empty_questions_title">No questions yet</string>
+    <string name="empty_questions_desc">Add your first MCQ or load the curated starter pack to start practicing.</string>
+    <string name="empty_planner_title">Your planner is clear</string>
+    <string name="empty_planner_desc">Add a focused study session to build your schedule.</string>
+    <string name="empty_flashcards_title">No flashcards yet</string>
+    <string name="empty_flashcards_desc">Create active-recall cards or load the starter deck.</string>
+    <string name="empty_analytics_title">No exam attempts recorded yet</string>
+    <string name="empty_analytics_desc">Complete a mock exam to unlock your live accuracy trend.</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="close">Close</string>
+    <string name="retry">Retry</string>
+</resources>
